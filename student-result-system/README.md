@@ -179,6 +179,6 @@ The browser will automatically open at **http://localhost:3000**
 
 ## 👨‍💻 Developed By
 
-**Student Result Management System**  
+**Name: Udhay Sharma**  
 Course: Computer Science Engineering  
 Stack: MongoDB · Express · React · Node.js (MERN)
