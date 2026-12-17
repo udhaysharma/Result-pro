@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  mongodb:
+    image: mongo:7
+    container_name: resultpro-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=student_result_db
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongosh localhost:27017/test --quiet
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - resultpro-network
+
+  backend:
+    build:
+      context: ./student-result-system/backend
+      dockerfile: Dockerfile
+    container_name: resultpro-backend
+    ports:
+      - "5000:5000"
+    environment:
+      - NODE_ENV=development
+      - PORT=5000
+      - MONGO_URI=mongodb://mongodb:27017/student_result_db
+      - JWT_SECRET=your-super-secret-jwt-key-change-in-production
+      - JWT_EXPIRES_IN=7d
+      - JWT_REFRESH_SECRET=your-refresh-secret-key-change-in-production
+      - JWT_REFRESH_EXPIRES_IN=30d
+      - FRONTEND_URL=http://localhost:3000
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    volumes:
+      - ./student-result-system/backend:/app
+      - /app/node_modules
+    networks:
+      - resultpro-network
+
+  frontend:
+    build:
+      context: ./student-result-system/frontend
+      dockerfile: Dockerfile
+    container_name: resultpro-frontend
+    ports:
+      - "3000:3000"
+    environment:
+      - VITE_API_URL=http://localhost:5000/api
+    depends_on:
+      - backend
+    volumes:
+      - ./student-result-system/frontend:/app
+      - /app/node_modules
+    networks:
+      - resultpro-network
+
+volumes:
+  mongodb_data:
+
+networks:
+  resultpro-network:
+    driver: bridge

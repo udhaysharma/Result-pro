@@ -1,18 +1,50 @@
-# dependencies
+# Dependencies
 node_modules/
 
-# environment variables
+# Environment variables
 .env
+.env.local
+.env.*.local
 
-# build files
+# Build files
 dist/
 build/
+*.tsbuildinfo
 
-# logs
+# Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+.pnpm-debug.log*
 
-# OS files
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
 .DS_Store
 Thumbs.db
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+# Docker
+.docker/
+
+# Turbo
+.turbo/
+
+# Vercel
+.vercel
+
+# Netlify
+.netlify
